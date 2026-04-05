@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Coin System</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f5f5f5;
+}
+
+/* HEADER */
+.header {
+  padding:15px;
+  text-align:center;
+  font-weight:bold;
+  font-size:18px;
+  background:white;
+}
+
+/* USER INPUT */
+.input-box {
+  background:white;
+  padding:15px;
+}
+
+.input-box input {
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+}
+
+/* COINS GRID */
+.coins {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  padding:15px;
+}
+
+.coin {
+  background:white;
+  border-radius:12px;
+  padding:15px;
+  text-align:center;
+  border:2px solid transparent;
+  cursor:pointer;
+}
+
+.coin.active {
+  border:2px solid #ff2d55;
+}
+
+.coin img {
+  width:20px;
+}
+
+/* BUTTON */
+.send-btn {
+  position:fixed;
+  bottom:0;
+  width:100%;
+  padding:15px;
+  background:#ff2d55;
+  color:white;
+  text-align:center;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* POPUP */
+.popup {
+  position:fixed;
+  bottom:-100%;
+  left:0;
+  width:100%;
+  background:white;
+  border-radius:20px 20px 0 0;
+  padding:20px;
+  transition:0.3s;
+}
+
+.popup.active {
+  bottom:0;
+}
+
+/* TRANSFER DETAILS */
+.details {
+  line-height:2;
+}
+
+.green {
+  background:green;
+  color:white;
+  padding:5px 10px;
+  border-radius:20px;
+}
+
+.back-btn {
+  margin-top:20px;
+  background:#ff2d55;
+  color:white;
+  padding:15px;
+  text-align:center;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/TikTok_logo.svg" width="20">
+  Get Coins
+</div>
+
+<div class="input-box">
+  <input type="text" id="username" placeholder="Enter username">
+</div>
+
+<div class="coins">
+  <div class="coin" onclick="selectCoin(this,30,0.31)">🪙 30<br>$0.31</div>
+  <div class="coin" onclick="selectCoin(this,350,3.65)">🪙 350<br>$3.65</div>
+  <div class="coin" onclick="selectCoin(this,700,7.25)">🪙 700<br>$7.25</div>
+  <div class="coin" onclick="selectCoin(this,1400,14.49)">🪙 1400<br>$14.49</div>
+  <div class="coin" onclick="selectCoin(this,3500,36.2)">🪙 3500<br>$36.2</div>
+</div>
+
+<div class="send-btn" onclick="sendCoins()">Send Coins</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+
+  <h2>Transfer details</h2>
+
+  <div class="details">
+    <div>To: <b id="user"></b></div>
+    <div>Coins: <b id="coins"></b></div>
+    <div>Amount: <b id="amount"></b></div>
+    <div>Status: <span class="green">Completed</span></div>
+    <div>Payment: TikTok Wallet</div>
+    <div>Fee: $1.00</div>
+    <div>You Receive: <b id="receive"></b></div>
+    <div>Date: <span id="date"></span></div>
+    <div>ID: <span id="id"></span></div>
+  </div>
+
+  <div class="back-btn" onclick="closePopup()">Back</div>
+
+</div>
+
+<script>
+
+let selectedCoins = 0;
+let selectedAmount = 0;
+
+function selectCoin(el, coins, amount) {
+  document.querySelectorAll(".coin").forEach(c=>c.classList.remove("active"));
+  el.classList.add("active");
+  selectedCoins = coins;
+  selectedAmount = amount;
+}
+
+function sendCoins() {
+  let user = document.getElementById("username").value;
+
+  if(!user || selectedCoins === 0){
+    alert("Enter username & select coins");
+    return;
+  }
+
+  document.getElementById("user").innerText = user;
+  document.getElementById("coins").innerText = selectedCoins;
+  document.getElementById("amount").innerText = "$"+selectedAmount;
+
+  let receive = (selectedAmount - 1).toFixed(2);
+  document.getElementById("receive").innerText = "$"+receive;
+
+  document.getElementById("date").innerText = new Date().toLocaleString();
+  document.getElementById("id").innerText = Math.floor(Math.random()*100000000000);
+
+  document.getElementById("popup").classList.add("active");
+}
+
+function closePopup(){
+  document.getElementById("popup").classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>
